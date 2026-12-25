@@ -4,7 +4,7 @@ description: >-
   디시 실사용 정찰·5대 쇼핑몰 탐색과 chrome-devtools MCP 실시간 옵션·품절 감사를 결합한 최저가 검색 스킬. "최저가", "가격 비교", "가성비 추천", "어디가 제일 싸" 요청 시 사용.
 ---
 
-# Price Hunter (v1.5.0)
+# Price Hunter (v1.5.1)
 
 **Stage 1** 웹 정찰(규모에 따라 `search_web` 병렬 또는 `/swarm`) → **Stage 2** `chrome-devtools` MCP 실시간 감사 → **Stage 3** 국내 정발·해외직구 분리 보고.
 
@@ -41,12 +41,12 @@ description: >-
   - 수집 완료 후 스웜 워커 종료 뒤 Stage 2 진입.
 
 ## Stage 2. `chrome-devtools` MCP 실시간 감사
-Stage 1 유력 **상위 2–3개 URL만 엄선**해 `new_page` 1탭에서 순차 검증한 뒤, 검증이 끝나면 해당 임시 탭만 닫습니다.
+Stage 1 유력 **상위 2–3개 URL**과 **쿠팡 직접 검색**을 `new_page` 1탭에서 순차 검증한 뒤, 검증이 끝나면 해당 임시 탭만 닫습니다.
 
 - **네이버**: Referer 없이 `search.shopping.naver.com` 직행보다 `https://www.naver.com` 자연 검색→쇼핑(`배송비포함` ON) 또는 공식 `brand.naver.com`/`smartstore.naver.com` 진입이 안정적입니다. 상위 1–2곳 **옵션 드롭다운**으로 추가금·품절·무조건부 실결제가를 확증합니다.
 - **다나와**: `https://prod.danawa.com/info/?pcode=<pcode>&deliveryYN=Y`(없으면 `https://search.danawa.com/?k1=<검색어>`) → 최저가 외부 링크로 죽은 링크·조건부 쿠폰·옵션 추가금 확인.
 - **11번가**: `11st.co.kr/products/...` → 정발 vs 직구, 옵션 추가금·배송비 포함 무조건부 실결제가 확인.
-- **쿠팡 (목록 전용)**: `https://www.coupang.com/np/search?q=<검색어>` **검색 목록에서만 추출**(`/vp/products/...` 상세 클릭 시 WAF `403`). 광고(`srp_product_ads`) 제외 후 오가닉 확정가·단위당 단가·배송유형·도착예정일·직링크 추출.
+- **쿠팡 (직접 검색 + 상세 옵션 검증)**: Stage 1 `search_web`에서 쿠팡 결과가 누락·부실하더라도 반드시 `https://www.coupang.com/np/search?q=<검색어>`를 직접 열어 **오가닉(`sourceType=search`)** 후보를 추출합니다(사이드바 최근 본 상품 `recently_viewed_widget`과 광고 `srp_product_ads` 제외). 주력 브라우저 `autoConnect` 환경에서는 유력 **상위 1–2개 상세(`/vp/products/...`)**까지 진입해 옵션별 가격·쿠폰할인·품절·배송유형(로켓배송/로켓직구/판매자배송)·단위당 단가를 확증합니다. (WAF `403`·CAPTCHA 발생 시 우회 없이 즉시 중단하고 검색 목록 데이터로 폴백)
 - **알리익스프레스(선택)**: Stage 1 데이터 우선; 실시간 확인 중 CAPTCHA·로그인 발생 시 즉시 중단하고 Stage 1 결과로 보고.
 
 ## Stage 3. 최종 보고 양식
