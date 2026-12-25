@@ -1,0 +1,5 @@
+{
+  "autoConnect": true,
+  "userDataDir": "/PATH/TO/YOUR_BROWSER/User Data",
+  "backgroundNewPages": true
+}

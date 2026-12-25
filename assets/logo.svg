@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" fill="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="32" y1="32" x2="224" y2="224" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FF5A36"/>
+      <stop offset="100%" stop-color="#D92662"/>
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="70" y1="70" x2="180" y2="180" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFE066"/>
+      <stop offset="100%" stop-color="#FFA94D"/>
+    </linearGradient>
+  </defs>
+  <!-- Rounded badge with ~11% margin (28px on 256px canvas) -->
+  <rect x="28" y="28" width="200" height="200" rx="44" fill="url(#bgGrad)"/>
+  <rect x="32" y="32" width="192" height="192" rx="40" stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="4"/>
+  <!-- Price tag body -->
+  <path d="M76 82C76 76.4772 80.4772 72 86 72H134.343C137.005 72 139.559 73.0536 141.444 74.9289L179.071 112.556C182.976 116.462 182.976 122.793 179.071 126.698L136.698 169.071C132.793 172.976 126.462 172.976 122.556 169.071L84.9289 131.444C83.0536 129.559 82 127.005 82 124.343V82Z" fill="#FFFFFF" opacity="0.96"/>
+  <circle cx="102" cy="96" r="8" fill="#D92662"/>
+  <!-- Downward lowest-price arrow motif -->
+  <path d="M128 106V146M128 146L113 131M128 146L143 131" stroke="#D92662" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Magnifying glass rim & handle -->
+  <circle cx="154" cy="152" r="28" fill="#1F2430" stroke="url(#accentGrad)" stroke-width="9"/>
+  <path d="M144 152L151 159L165 145" stroke="#FFE066" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M175 173L196 194" stroke="url(#accentGrad)" stroke-width="12" stroke-linecap="round"/>
+</svg>

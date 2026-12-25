@@ -1,0 +1,12 @@
+# Local user profile (personal cards & memberships — keep private)
+skills/price-hunter/references/user-profile.md
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+desktop.ini
+*.bak
+*.log
+.vscode/
+.idea/
+node_modules/

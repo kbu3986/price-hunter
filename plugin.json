@@ -1,0 +1,18 @@
+{
+  "name": "price-hunter",
+  "displayName": "지존 최저가 검색기 (Price Hunter)",
+  "version": "1.5.0",
+  "description": "디시인사이드 실사용 후기 정찰 + 5대 쇼핑 채널(네이버·다나와·쿠팡·11번가·알리) 탐색과 chrome-devtools MCP 주력 브라우저 직결 실시간 검증으로 옵션 추가금·품절·죽은 링크·배송비 함정을 걸러내고 국내 정발·해외직구 분리 최저가를 찾아주는 Antigravity 플러그인입니다.",
+  "logo": "assets/logo.svg",
+  "author": {
+    "name": "Byeonguk Gong",
+    "url": "https://github.com/kbu3986"
+  },
+  "homepage": "https://github.com/kbu3986/price-hunter#readme",
+  "repository": "https://github.com/kbu3986/price-hunter",
+  "suggestedPrompts": [
+    "가성비 무선 기계식 텐키리스 키보드 디시 찐후기로 추천하고 최저가 찾아와!",
+    "신라면 120g 40개 쇼핑몰 병렬로 최저가 찾아와!",
+    "로지텍 MX Master 3S 국내 정발·직구 실구매 최저가 비교해줘"
+  ]
+}
